@@ -17,6 +17,7 @@ export const metadata: Metadata = {
   description:
     "Wedding flower decoration in Patna, Bihar. Explore floral stages, wedding backdrops, venue entrances and car decoration by Santosh Flower Decoration.",
   alternates: { canonical: "/" },
+  verification: { google: "w2ITo2YoVYhv_mfADfo5Xg2nkJVpdRVLJoNo1SbaCgo" },
   openGraph: {
     type: "website",
     locale: "en_IN",
