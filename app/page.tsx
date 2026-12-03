@@ -5,44 +5,43 @@ import { FormEvent, useState } from "react";
 const services = [
   {
     n: "01",
-    icon: "♡",
+    icon: "✿",
     title: (
       <>
-        Weddings
-        <br />& celebrations
+        Wedding stages
+        <br />& mandaps
       </>
     ),
-    text: "Your people, your story, your kind of party. We’ll make every moment feel personal.",
-    link: "Let’s make a day",
+    text: "Floral stage and mandap decoration tailored to your celebration.",
+    link: "Explore stage decor",
     tone: "peach",
     image: "/WhatsApp%20Image%202026-11-28%20at%2020.16.56.jpeg",
   },
   {
     n: "02",
-    icon: "✳",
+    icon: "❀",
     title: (
       <>
-        Work things,
-        <br />
-        made wonderful
+        Backdrops
+        <br />& entrances
       </>
     ),
-    text: "Launches, team days and get-togethers that actually feel like something.",
-    link: "Bring people together",
+    text: "Flower filled backdrops and welcoming entrances for special days.",
+    link: "See floral details",
     tone: "lilac",
     image: "/WhatsApp%20Image%202026-11-28%20at%2020.17.34.jpeg",
   },
   {
     n: "03",
-    icon: "✦",
+    icon: "♡",
     title: (
       <>
-        The details
-        <br />& the whole thing
+        Wedding car
+        <br />decoration
       </>
     ),
-    text: "Need a hand with the full plan, or just the bits that keep you up at night? We’re in.",
-    link: "Find your fit",
+    text: "A flower finished send off, styled to complement your wedding day.",
+    link: "View car decor",
     tone: "mint",
     image: "/stage/WhatsApp%20Image%202026-11-28%20at%2020.15.43.jpeg",
   },
@@ -68,6 +67,39 @@ const moments = [
     image: "/stage/WhatsApp%20Image%202026-11-28%20at%2020.15.43.jpeg",
   },
 ];
+
+const businessJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Florist",
+  "@id": "https://santosh-flower-decoration.vercel.app/#business",
+  name: "Santosh Flower Decoration",
+  url: "https://santosh-flower-decoration.vercel.app/",
+  image:
+    "https://santosh-flower-decoration.vercel.app/WhatsApp%20Image%202026-11-28%20at%2020.16.56.jpeg",
+  description:
+    "Wedding flower decoration in Patna, Bihar, including floral stages, wedding backdrops, venue entrances and car decoration.",
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "No. 3, Ashok Nagar Road, RMS Colony, Kankarbagh",
+    addressLocality: "Patna",
+    addressRegion: "Bihar",
+    postalCode: "800020",
+    addressCountry: "IN",
+  },
+  areaServed: { "@type": "City", name: "Patna" },
+  hasOfferCatalog: {
+    "@type": "OfferCatalog",
+    name: "Wedding and event flower decoration",
+    itemListElement: [
+      "Floral wedding stages and mandaps",
+      "Wedding backdrops and venue entrances",
+      "Wedding car flower decoration",
+    ].map((name) => ({
+      "@type": "Offer",
+      itemOffered: { "@type": "Service", name },
+    })),
+  },
+};
 function Eyebrow({ children }: { children: React.ReactNode }) {
   return (
     <div className="eyebrow">
@@ -98,6 +130,12 @@ export default function Home() {
   }
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(businessJsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
       <header className="site-header">
         <Brand />
         <button
@@ -129,15 +167,15 @@ export default function Home() {
           <div className="hero-copy">
             <Eyebrow>YOUR DAY, YOUR KIND OF MAGIC</Eyebrow>
             <h1>
-              Good things
+              Wedding flowers
               <br />
-              happen when
+              made for
               <br />
-              <em>we gather.</em>
+              <em>your moment.</em>
             </h1>
             <p>
-              Thoughtful planning, joyful details and a team who cares about
-              every little thing. Let’s make your next big moment feel like you.
+              Wedding stages, floral backdrops, venue entrances and car
+              decoration by Santosh Flower Decoration in Patna, Bihar.
             </p>
             <div className="hero-actions">
               <a href="#contact" className="button button-dark">
@@ -252,13 +290,13 @@ export default function Home() {
               the <em>feeling,</em> too.
             </h2>
             <p>
-              Because the best events aren’t just pretty. They’re the belly
-              laughs, the happy tears, the “remember when?” stories that stick
-              around long after the last song.
+              We create flower filled wedding stages, mandaps, backdrops and
+              entrances for celebrations in Patna. Every setup is shaped around
+              your venue, flowers and the feeling you want your day to have.
             </p>
             <p>
-              We’re a friendly planning team who listens first, sweats the small
-              stuff, and makes room for the unexpected good bits.
+              Explore real decoration photos in our gallery to see recent
+              floral stage and celebration setups.
             </p>
             <a href="#contact" className="button button-light">
               A little more about us <span>↗</span>
@@ -297,6 +335,30 @@ export default function Home() {
                 </div>
               </a>
             ))}
+          </div>
+        </section>
+        <section className="patna-seo section" aria-labelledby="patna-seo-title">
+          <Eyebrow>FLOWER DECORATION IN BIHAR</Eyebrow>
+          <h2 id="patna-seo-title">Wedding decor in <em>Patna.</em></h2>
+          <p className="patna-seo-intro">
+            Santosh Flower Decoration creates floral stages, mandaps, wedding
+            backdrops, venue entrances and flower decorated cars for celebrations
+            in Patna, Bihar. Visit our shop in Kankarbagh or browse our photo
+            gallery for examples of our decoration work.
+          </p>
+          <div className="patna-faq-grid">
+            <article>
+              <h3>What wedding decorations do you create?</h3>
+              <p>Our portfolio features floral stages and mandaps, celebration backdrops, venue entrances and wedding car decoration.</p>
+            </article>
+            <article>
+              <h3>Where is Santosh Flower Decoration?</h3>
+              <p>Visit No. 3, Ashok Nagar Road, RMS Colony, Kankarbagh, Patna, Bihar 800020.</p>
+            </article>
+            <article>
+              <h3>Where can I see examples?</h3>
+              <p><a href="/gallery">Browse the photo gallery</a> to see floral decoration and event stage setups.</p>
+            </article>
           </div>
         </section>
         <section className="location section" id="location">
