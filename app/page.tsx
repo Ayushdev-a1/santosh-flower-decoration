@@ -68,6 +68,8 @@ const moments = [
   },
 ];
 
+const contactEmail = "anandayush865@gmail.com";
+
 const businessJsonLd = {
   "@context": "https://schema.org",
   "@type": "Florist",
@@ -121,7 +123,22 @@ export default function Home() {
   const [sent, setSent] = useState(false);
   function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    const fields = new FormData(e.currentTarget);
+    const name = String(fields.get("name") ?? "");
+    const email = String(fields.get("email") ?? "");
+    const event = String(fields.get("event") ?? "");
+    const details = String(fields.get("details") ?? "");
+    const subject = `Website enquiry: ${event}`;
+    const body = [
+      `Name: ${name}`,
+      `Reply email: ${email}`,
+      `Event: ${event}`,
+      "",
+      "Details:",
+      details || "(No extra details provided)",
+    ].join("\n");
     setSent(true);
+    window.location.href = `mailto:${contactEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   }
   return (
     <>
@@ -404,11 +421,8 @@ export default function Home() {
               Have a date, a wild idea, or no idea where to start? We’d love to
               hear it.
             </p>
-            <a
-              href="#location"
-              className="contact-email"
-            >
-              Visit our shop in Patna <span>↗</span>
+            <a href={`mailto:${contactEmail}`} className="contact-email">
+              {contactEmail} <span>↗</span>
             </a>
           </div>
           <form className="contact-form" onSubmit={submit}>
@@ -453,7 +467,7 @@ export default function Home() {
             </button>
             <p className="form-message" aria-live="polite">
               {sent
-                ? "Thanks for saying hello! This demo form is ready to connect to your inbox."
+                ? "Your email app should open with your message ready to send."
                 : ""}
             </p>
           </form>
