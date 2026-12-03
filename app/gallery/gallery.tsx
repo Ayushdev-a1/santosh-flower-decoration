@@ -28,7 +28,9 @@ export default function Gallery({ images }: { images: string[] }) {
   return (
     <main className="gallery-page">
       <header className="gallery-header">
-        <a className="gallery-brand" href="/">✿ <span>Santosh<small>FLOWER DECORATION</small></span></a>
+        <a className="gallery-brand" href="/" aria-label="Santosh Flower Decoration home">
+          <img src="/santosh-flower-decoration-logo.svg" alt="Santosh Flower Decoration" />
+        </a>
         <a className="gallery-back" href="/">← Back to home</a>
       </header>
       <section className="gallery-intro">

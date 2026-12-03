@@ -111,12 +111,7 @@ function Eyebrow({ children }: { children: React.ReactNode }) {
 function Brand() {
   return (
     <a className="brand" href="#home" aria-label="Santosh Flower Decoration home">
-      <span className="brand-mark">
-        g<span>✳</span>
-      </span>
-      <span>
-        Santosh<small>FLOWER DECORATION</small>
-      </span>
+      <img src="/santosh-flower-decoration-logo.svg" alt="Santosh Flower Decoration" />
     </a>
   );
 }
